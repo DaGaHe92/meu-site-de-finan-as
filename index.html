@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças Inteligentes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis e reset */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --text: #333;
+            --text-light: #777;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--text);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        /* Menu principal */
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .main-nav li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .main-nav a {
+            color: white;
+            font-weight: 500;
+            padding: 5px 0;
+        }
+
+        .main-nav a:hover {
+            color: var(--secondary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Conteúdo principal */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 30px;
+        }
+
+        .content {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        /* Página de conteúdo */
+        .page-header {
+            background: linear-gradient(to right, var(--primary), #4a6b8a);
+            color: white;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            list-style: none;
+        }
+
+        .breadcrumb li:not(:last-child)::after {
+            content: "›";
+            margin: 0 10px;
+        }
+
+        .breadcrumb a {
+            color: white;
+        }
+
+        /* Artigos */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .article-img {
+            height: 180px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .article-content {
+            padding: 20px;
+        }
+
+        .article-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Widgets da sidebar */
+        .widget {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .widget-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .post-list {
+            list-style: none;
+        }
+
+        .post-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .post-list li:last-child {
+            border-bottom: none;
+        }
+
+        .post-list a {
+            color: var(--text);
+            display: flex;
+            align-items: center;
+        }
+
+        .post-list a:hover {
+            color: var(--secondary);
+        }
+
+        .post-list i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        /* Newsletter */
+        .newsletter-widget {
+            background: linear-gradient(to right, var(--primary), #4a6b8a);
+            color: white;
+        }
+
+        .newsletter-widget .widget-title {
+            color: white;
+            border-bottom-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .newsletter-form button:hover {
+            background: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .main-nav ul {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .main-content {
+                flex-direction: column;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>Finanças Inteligentes</h1>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#financas-pessoais">Finanças Pessoais</a></li>
+                        <li><a href="#investimentos">Investimentos</a></li>
+                        <li><a href="#economia">Economia</a></li>
+                        <li><a href="#credito">Cartão de Crédito</a></li>
+                        <li><a href="#renda-extra">Renda Extra</a></li>
+                        <li><a href="#aposentadoria">Aposentadoria</a></li>
+                    </ul>
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <div class="container main-content">
+        <!-- Área de Conteúdo -->
+        <main class="content">
+            <!-- Cabeçalho da Página -->
+            <div class="page-header">
+                <div class="container">
+                    <h1 class="page-title">Finanças Pessoais</h1>
+                    <ul class="breadcrumb">
+                        <li><a href="#">Início</a></li>
+                        <li>Finanças Pessoais</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Artigos -->
+            <div class="articles-grid">
+                <article class="article-card">
+                    <div class="article-img" style="background-image: url('https://placehold.co/600x400/3498db/ffffff?text=Orçamento')"></div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 20 Nov, 2023</span>
+                            <span><i class="far fa-user"></i> Admin</span>
+                        </div>
+                        <h3>Como criar um orçamento familiar eficiente</h3>
+                        <p>Aprenda a controlar seus gastos e organizar suas finanças com um orçamento familiar que realmente funciona.</p>
+                        <a href="#">Leia mais →</a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-img" style="background-image: url('https://placehold.co/600x400/e74c3c/ffffff?text=Economizar')"></div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 18 Nov, 2023</span>
+                            <span><i class="far fa-user"></i> Admin</span>
+                        </div>
+                        <h3>10 dicas para economizar no supermercado</h3>
+                        <p>Descubra estratégias inteligentes para reduzir suas despesas com alimentação sem abrir mão da qualidade.</p>
+                        <a href="#">Leia mais →</a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-img" style="background-image: url('https://placehold.co/600x400/2c3e50/ffffff?text=Endividamento')"></div>
+                    <div class="article-content">
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar"></i> 15 Nov, 2023</span>
+                            <span><i class="far fa-user"></i> Admin</span>
+                        </div>
+                        <h3>Como sair do endividamento em 5 passos</h3>
+                        <p>Guia prático para reorganizar suas finanças e eliminar dívidas de forma eficiente e definitiva.</p>
+                        <a href="#">Leia mais →</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Área para AdSense -->
+            <div class="widget">
+                <div style="background: #f9f9f9; padding: 20px; text-align: center; border: 1px dashed #ccc;">
+                    <p>Área para anúncios do Google AdSense</p>
+                    <small>Esta área será substituída pelos seus anúncios</small>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Posts Recentes -->
+            <div class="widget">
+                <h3 class="widget-title">Posts Recentes</h3>
+                <ul class="post-list">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Como investir na bolsa de valores</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Tesouro Direto: guia para iniciantes</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Cartão de crédito sem anuidade</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Como aumentar sua renda extra</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Previdência privada vale a pena?</a></li>
+                </ul>
+            </div>
+
+            <!-- Posts Populares -->
+            <div class="widget">
+                <h3 class="widget-title">Posts Mais Lidos</h3>
+                <ul class="post-list">
+                    <li><a href="#"><i class="fas fa-fire"></i> 10 investimentos para começar com R$100</a></li>
+                    <li><a href="#"><i class="fas fa-fire"></i> Como negociar dívidas com bancos</a></li>
+                    <li><a href="#"><i class="fas fa-fire"></i> Apps para controlar gastos</a></li>
+                    <li><a href="#"><i class="fas fa-fire"></i> Seguros essenciais para sua família</a></li>
+                    <li><a href="#"><i class="fas fa-fire"></i> Como calcular sua aposentadoria</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="widget newsletter-widget">
+                <h3 class="widget-title">Newsletter</h3>
+                <p>Receba dicas de finanças no seu e-mail</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Seu melhor e-mail" required>
+                    <button type="submit">Assinar</button>
+                </form>
+            </div>
+
+            <!-- Área para AdSense -->
+            <div class="widget">
+                <div style="background: #f9f9f9; padding: 20px; text-align: center; border: 1px dashed #ccc;">
+                    <p>Área para anúncios do Google AdSense</p>
+                    <small>Esta área será substituída pelos seus anúncios</small>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Finanças Inteligentes</h3>
+                    <p>Seu portal completo sobre educação financeira, investimentos e planejamento para o futuro.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Navegação</h3>
+                    <ul>
+                        <li><a href="#">Finanças Pessoais</a></li>
+                        <li><a href="#">Investimentos</a></li>
+                        <li><a href="#">Economia e Mercado</a></li>
+                        <li><a href="#">Cartão de Crédito</a></li>
+                        <li><a href="#">Renda Extra e Carreira</a></li>
+                        <li><a href="#">Planejamento de Aposentadoria</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Institucional</h3>
+                    <ul>
+                        <li><a href="#">Quem Somos</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Trabalhe Conosco</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> contato@financasinteligentes.com</li>
+                        <li><i class="fas fa-phone"></i> (11) 3456-7890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> São Paulo, SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Finanças Inteligentes. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.querySelector('.main-nav ul');
+            nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Newsletter form
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Obrigado por assinar nossa newsletter!');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
